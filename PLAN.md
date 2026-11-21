@@ -195,7 +195,11 @@ Order after the Sat Nov 21 reset (~6-7 GPU h a scoring run):
 4. ~~U1 union~~ dropped (Nov 21): heliosli's public datasets (the 0.496 notebook's layers) hold untrained demo weights
    ("original competition weights excluded"; Kaggle also refuses the submission while they are attached unpinned).
 Results so far: T2 0.482 (S2 hurts the 0.495 notebook, -0.013), so the S2 fork bets (seed 2, T3, U1s) are dropped too.
-Next: T1 (taeyangg4's 0.495 verbatim, reproduced at 0.495 by a third party) for an own ~0.495 final.
+**T1 0.495** (Nov 21, ref 58664622): taeyangg4's notebook unchanged, our best and the control for every T1 variant.
+Isomer work: ion-type and precursor-survival priors negative on the panel (the remaining errors are positional
+isomers of one natural-product class); next = a learned re-ranker on kozykappa's leak-free validation table (the chain's own
+features on held-out molecules, `experiments/val_reranker.py`); their v1 crashed at the last pipeline step, v2 started 15:06 UTC;
+our fixed copy `casmi26-val-heldout` is ready if theirs fails again (GPU ~4.5 h).
 
 Earlier (2026-11-12):
 
