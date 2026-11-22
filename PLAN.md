@@ -203,7 +203,10 @@ our fixed copy `casmi26-val-heldout` is ready if theirs fails again (GPU ~4.5 h)
 Nov 22: their table arrived and fails the LB calibration (the chain's neural step -0.008 locally vs +0.012 on the LB:
 Orbitrap held-out spectra vs the timsTOF test); the re-ranker is not significant beyond the frozen order -> T1R not built.
 **T1L 0.495** (T1 + 4,051 open-library spectra outside train as a third library source): equal to T1 on the public split.
-GPU: scoring reruns are charged (~6.6 h each, appearing hours late); ~6-7 h left until the Nov 28 reset.
+GPU: the quota stayed at 10.19 h for 24 h after T1's scoring run, so scoring reruns are read as uncharged (the Nov 21
+jump was most likely another project's GPU job); ~19.8 h left until the Nov 28 reset.
+**G1L** `casmi26-g1l-0498-xlib3` (goodpjw2008's public 0.498 stack + source C) pushed 18:32 UTC Nov 22; still queued at
+20:32 (most likely behind another project's GPU kernel); submit when its commit log is clean.
 
 Earlier (2026-11-12):
 
