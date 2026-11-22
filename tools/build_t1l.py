@@ -8,7 +8,7 @@ extlib GNPS rebuild (A) and MassBank harmonised (B). This builder adds source C,
 train.parquet. Files are found by their own names (xlib3_*), so the loaders of A and B are untouched; a loading error
 in C only skips C. Nothing else in the notebook changes.
 
-usage: build_t1l.py T1_KERNEL_DIR OUT_DIR [--slug=casmi26-t1l-xlib3]
+usage: build_t1l.py KERNEL_DIR OUT_DIR [--slug=casmi26-t1l-xlib3]   (any notebook with the APEX OVERLAY cell, e.g. the 0.498 stack)
 """
 from __future__ import annotations
 
@@ -72,7 +72,9 @@ def main() -> None:
     code_file = f"{slug}.ipynb"
     (out / code_file).write_text(json.dumps(nb, indent=1))
     md2 = dict(md)
-    md2.update(id=f"adityachauhanx/{slug}", title=slug.replace("-", " "), code_file=code_file)
+    md2.update(id=f"adityachauhanx/{slug}", title=slug.replace("-", " "), code_file=code_file, is_private=True)
+    for k in ("id_no",):                              # a public source notebook's own fields
+        md2.pop(k, None)
     md2["dataset_sources"] = list(md["dataset_sources"]) + ([DATASET] if DATASET not in md["dataset_sources"] else [])
     (out / "kernel-metadata.json").write_text(json.dumps(md2, indent=1))
     print("built", out / code_file, "| APEX cell", hits[0], "| sources", len(md2["dataset_sources"]))
