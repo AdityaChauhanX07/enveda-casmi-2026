@@ -200,6 +200,10 @@ Isomer work: ion-type and precursor-survival priors negative on the panel (the r
 isomers of one natural-product class); next = a learned re-ranker on kozykappa's leak-free validation table (the chain's own
 features on held-out molecules, `experiments/val_reranker.py`); their v1 crashed at the last pipeline step, v2 started 15:06 UTC;
 our fixed copy `casmi26-val-heldout` is ready if theirs fails again (GPU ~4.5 h).
+Nov 22: their table arrived and fails the LB calibration (the chain's neural step -0.008 locally vs +0.012 on the LB:
+Orbitrap held-out spectra vs the timsTOF test); the re-ranker is not significant beyond the frozen order -> T1R not built.
+**T1L 0.495** (T1 + 4,051 open-library spectra outside train as a third library source): equal to T1 on the public split.
+GPU: scoring reruns are charged (~6.6 h each, appearing hours late); ~6-7 h left until the Nov 28 reset.
 
 Earlier (2026-11-12):
 
