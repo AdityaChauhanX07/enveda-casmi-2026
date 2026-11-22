@@ -11,7 +11,7 @@ molecule is scored by a model that never saw it), repeated over seeds. Reported:
 re-ranked lists over all molecules, per-molecule paired differences with a bootstrap interval, and the same with the
 re-ranker limited to the final 25 (no outside candidates) and to same-formula members of the leader (rr8's scope).
 
-usage: val_reranker.py VAL_OUT_DIR [--seeds=3] [--outside=1] [--min_lib=0.9]
+usage: val_reranker.py VAL_OUT_DIR [--seeds=3] [--outside=1] [--min_lib=0.9] [--baseline=V0] [--drop=neural]
 """
 from __future__ import annotations
 
@@ -115,9 +115,17 @@ def main() -> None:
         base[out.index.to_numpy()] = -pd.to_numeric(out.baseline_rank, errors="coerce").fillna(999).to_numpy()
     c["base_score"] = base
     c["base_rank"] = c.groupby("molecule_id").base_score.rank(ascending=False, method="first")
+    if args.get("baseline") == "V0":                 # the frozen pipeline's own order instead of the consensus
+        c["base_score"] = -pd.to_numeric(c.baseline_rank, errors="coerce").fillna(999).to_numpy()
+        base = c.base_score.to_numpy()
+        c["base_rank"] = c.groupby("molecule_id").base_score.rank(ascending=False, method="first")
     F, names = features(c)
     F["log_base_rank"] = np.log(c.base_rank)
     names.append("log_base_rank")
+    drop = [p for p in args.get("drop", "").split(",") if p]
+    if drop:                                         # e.g. --drop=neural: no neural-scorer features
+        names = [n for n in names if not any(p in n for p in drop)]
+        print("features dropped:", drop, "| kept", len(names))
     rr_base = mrr_of_orders(c, base, ids)
     print(f"baseline (CUSTOM consensus) MRR@25 {rr_base.mean():.4f} | top-1 {(rr_base == 1).mean():.3f}")
     mols = np.array(sorted(c.molecule_id.unique()))
