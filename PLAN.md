@@ -211,6 +211,11 @@ base; **G2L 0.501 is our best** (#191 of 5,818; gold cut 0.511, silver 0.500). S
 Next: S3np (natural-product-weighted fine-tune of the v80 scorer; the scorers train on 71 % synthetic enveda-180
 molecules and 8 % natural products) on Kaggle CPU; if its holdout gate passes, G2N = G2L with v80 -> v80np.
 Keep forking new structural public additions; no knob-tuning arms.
+**Nov 23:** G3L (kozykappa's public 0.505 = goodpjw2008 v2 + NPX, + source C) **0.505, our best** (#206 of 5,845;
+gold cut 0.513, silver 0.502). S3np passed its offline gate (held-out NP +0.030, panel +0.047), but **G2N (v80np in
+the scorer slot) scored 0.487 vs G2L 0.501**: like S2 (-0.013), a different scorer in the fork's 'ours' slot loses
+~0.014 (raw cos / fp features averaged unscaled, outside candidates scored by ours alone, downstream weights tuned on
+v80). Scorer-slot swaps are closed; G3N (G3L + v80np) pending as the second read.
 
 Earlier (2026-11-12):
 
