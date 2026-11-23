@@ -26,6 +26,8 @@ def log(*a):
 
 
 SMOKE = False
+RUN_ARMS = ["C", "N4"]      # holdout arms trained in this run (CPU: ~13.5 min an epoch, so arms can run as separate kernels)
+RUN_DEPLOY = "gate"         # 'gate': v80np when N4 beats C in this run; 'always'; 'never'
 ARMS = [dict(name="C", npw=1.0), dict(name="N4", npw=4.0)]
 EPOCHS, VAL_EVERY, HOURS, PMAX, GAMMAS = 12, 4, 11.0, 32, (0.25, 0.5, 1.0, 2.0)
 DEPLOY = dict(npw=4.0, epochs=12, min_np_gain=0.01, max_panel_loss=0.01)
@@ -283,19 +285,24 @@ def save_report():
     (OUT / "s3np_report.json").write_text(json.dumps(report, indent=1, default=str))
 
 
-report = dict(cfg=cfg, arms=ARMS, epochs=EPOCHS, deploy=DEPLOY, natural_products=np_counts, smoke=SMOKE)
-init = SpectrumCandidateModel(cfg).to(device)
-init.load_state_dict(torch.load(INIT_A, map_location="cpu", weights_only=True)["state_dict"])
-te = time.time(); report["init"] = evaluate(init); report["init"]["eval_seconds"] = round(time.time() - te, 1)
-log("init (stage A)", json.dumps(public(report["init"]))); del init
-save_report()
+report = dict(cfg=cfg, arms=ARMS, run_arms=RUN_ARMS, run_deploy=RUN_DEPLOY, epochs=EPOCHS, deploy=DEPLOY,
+              natural_products=np_counts, smoke=SMOKE)
+if RUN_ARMS:
+    init = SpectrumCandidateModel(cfg).to(device)
+    init.load_state_dict(torch.load(INIT_A, map_location="cpu", weights_only=True)["state_dict"])
+    te = time.time(); report["init"] = evaluate(init); report["init"]["eval_seconds"] = round(time.time() - te, 1)
+    log("init (stage A)", json.dumps(public(report["init"]))); del init
+    save_report()
 final = {}
 for arm in ARMS:
+    if arm["name"] not in RUN_ARMS:
+        continue
     model, hist, stopped = finetune(arm["name"], INIT_A, arm["npw"], EPOCHS)
     torch.save(dict(state_dict={k: v.detach().cpu() for k, v in model.state_dict().items()}, arm=arm),
                HOLD / f"s3np_{arm['name']}_last.pt")
     report[f"arm_{arm['name']}"] = [public(r) for r in hist]
     final[arm["name"]] = next((r for r in reversed(hist) if "pc_mrr" in r), None)
+    report[f"final_{arm['name']}"] = final[arm["name"]]          # per-molecule vectors, for gating across separate runs
     del model; save_report()
 
 c, n4 = final.get("C"), final.get("N4")
@@ -312,7 +319,7 @@ if c and n4:
 report["gate"] = gate; save_report()
 log("gate", json.dumps(gate))
 
-if gate["ok"] or SMOKE:
+if RUN_DEPLOY == "always" or (RUN_DEPLOY == "gate" and gate["ok"]) or SMOKE:
     secs = [r["seconds"] for k in ("arm_C", "arm_N4") for r in report.get(k, []) if not r.get("partial")]
     ep_s = float(np.mean(secs)) * 1.15 if secs else 600.0
     ep = int(min(DEPLOY["epochs"], max(0, (DEADLINE - time.time() - 900) // ep_s)))
