@@ -215,7 +215,7 @@ Keep forking new structural public additions; no knob-tuning arms.
 gold cut 0.513, silver 0.502). S3np passed its offline gate (held-out NP +0.030, panel +0.047), but **G2N (v80np in
 the scorer slot) scored 0.487 vs G2L 0.501**: like S2 (-0.013), a different scorer in the fork's 'ours' slot loses
 ~0.014 (raw cos / fp features averaged unscaled, outside candidates scored by ours alone, downstream weights tuned on
-v80). Scorer-slot swaps are closed; G3N (G3L + v80np) pending as the second read.
+v80). G3N (G3L + v80np) 0.491 vs G3L 0.505 confirms it (-0.014 twice): scorer-slot swaps are closed for good.
 
 Earlier (2026-11-12):
 
