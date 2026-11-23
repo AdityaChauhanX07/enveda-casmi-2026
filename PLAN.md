@@ -205,8 +205,12 @@ Orbitrap held-out spectra vs the timsTOF test); the re-ranker is not significant
 **T1L 0.495** (T1 + 4,051 open-library spectra outside train as a third library source): equal to T1 on the public split.
 GPU: the quota stayed at 10.19 h for 24 h after T1's scoring run, so scoring reruns are read as uncharged (the Nov 21
 jump was most likely another project's GPU job); ~19.8 h left until the Nov 28 reset.
-**G1L** `casmi26-g1l-0498-xlib3` (goodpjw2008's public 0.498 stack + source C) pushed 18:32 UTC Nov 22; still queued at
-20:32 (most likely behind another project's GPU kernel); submit when its commit log is clean.
+**G1L 0.498 / G2L 0.501** (Nov 23): goodpjw2008's public 0.498 and 0.501 notebooks + source C, each equal to its public
+base; **G2L 0.501 is our best** (#191 of 5,818; gold cut 0.511, silver 0.500). Scoring reruns are confirmed uncharged
+(quota 10.41 h after both), so each fork variant costs only its ~7 min commit.
+Next: S3np (natural-product-weighted fine-tune of the v80 scorer; the scorers train on 71 % synthetic enveda-180
+molecules and 8 % natural products) on Kaggle CPU; if its holdout gate passes, G2N = G2L with v80 -> v80np.
+Keep forking new structural public additions; no knob-tuning arms.
 
 Earlier (2026-11-12):
 
