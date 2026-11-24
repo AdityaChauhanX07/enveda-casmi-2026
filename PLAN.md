@@ -216,6 +216,8 @@ gold cut 0.513, silver 0.502). S3np passed its offline gate (held-out NP +0.030,
 the scorer slot) scored 0.487 vs G2L 0.501**: like S2 (-0.013), a different scorer in the fork's 'ours' slot loses
 ~0.014 (raw cos / fp features averaged unscaled, outside candidates scored by ours alone, downstream weights tuned on
 v80). G3N (G3L + v80np) 0.491 vs G3L 0.505 confirms it (-0.014 twice): scorer-slot swaps are closed for good.
+G3R (G3L + NPR: v80np's change of opinion re-orders ranks 2-25, v80 kept in the slot) 0.505 = G3L: neutral on the
+public split; kept as a candidate second final. pablodiegoo's 0.506 is a > 2,500-line rewrite: on watch, not forked.
 
 Earlier (2026-11-12):
 
