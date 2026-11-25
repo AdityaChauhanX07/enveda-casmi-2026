@@ -235,7 +235,7 @@ G3R (G3L + NPR: v80np's change of opinion re-orders ranks 2-25, v80 kept in the 
 public split; kept as a candidate second final. pablodiegoo's 0.506 is a > 2,500-line rewrite: on watch, not forked.
 **Nov 25: G4L 0.509** (goodpjw2008's virtual natural-product tier line + source C) reproduces the public 0.509: our
 best, #497 of 5,960 (bronze; silver cut 0.509 is held by earlier ties, gold 0.520). G4V (v80np as a third tier scorer)
-pending. Public-notebook watch runs at 05:40 / 18:40 UTC.
+0.505 (-0.004): v80np closed for good. Public-notebook watch runs at 05:40 / 18:40 UTC.
 
 Earlier (2026-11-12):
 
