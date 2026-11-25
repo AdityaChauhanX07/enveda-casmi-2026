@@ -233,6 +233,9 @@ the scorer slot) scored 0.487 vs G2L 0.501**: like S2 (-0.013), a different scor
 v80). G3N (G3L + v80np) 0.491 vs G3L 0.505 confirms it (-0.014 twice): scorer-slot swaps are closed for good.
 G3R (G3L + NPR: v80np's change of opinion re-orders ranks 2-25, v80 kept in the slot) 0.505 = G3L: neutral on the
 public split; kept as a candidate second final. pablodiegoo's 0.506 is a > 2,500-line rewrite: on watch, not forked.
+**Nov 25: G4L 0.509** (goodpjw2008's virtual natural-product tier line + source C) reproduces the public 0.509: our
+best, #497 of 5,960 (bronze; silver cut 0.509 is held by earlier ties, gold 0.520). G4V (v80np as a third tier scorer)
+pending. Public-notebook watch runs at 05:40 / 18:40 UTC.
 
 Earlier (2026-11-12):
 
