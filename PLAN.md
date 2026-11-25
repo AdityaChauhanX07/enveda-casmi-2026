@@ -165,6 +165,21 @@ any dev box for ranker training. Big artifacts go to private Kaggle datasets, co
 - Pin Docker image + RDKit 2026.03.3; dedupe with `casmi.metric.ik14`; always 1–25 guesses; fallbacks.
 - Choose finals by NP-Bench + LB agreement, never by public LB alone.
 
+## 6b. Final selection rule (decide Dec 10, select on Kaggle by Dec 12; deadline Dec 14)
+
+The private board (~70 % of the test, ~290 molecules) decides; the public board (~125 molecules, one molecule = 0.004,
+same-code reruns +-0.002-0.004) only screens. Two finals:
+1. **Final 1 = the safe frontier pick:** our highest public score built on the strongest public lineage with only small,
+   reviewed changes (source C, NPR-type cells). Ties: the one closest to the public notebook with the most independent
+   reproductions.
+2. **Final 2 = a different bet:** the best submission whose candidate order differs materially from final 1 (another
+   component set, e.g. an NPR / tier-scorer variant or an independently reproduced public line), with a public score within
+   0.004 of final 1. Principled differences over knob tweaks; never two near-copies.
+3. **Never selected:** scorer-slot swaps (-0.014 three times), unreviewed large rewrites, anything with a compliance doubt
+   (NIST data or its derivatives are banned; GNPS-NIST14-MATCHES and historical CASMI records are allowed), notebooks
+   whose datasets are not public.
+4. Before selecting: re-check each final's commit log and data sources, and that both scored without errors.
+
 ## 7. Immediate next steps
 
 **2026-11-19: S2, a stronger second scorer for the fork.** Data on Kaggle CPU (free):
