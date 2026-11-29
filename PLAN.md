@@ -236,6 +236,8 @@ public split; kept as a candidate second final. pablodiegoo's 0.506 is a > 2,500
 **Nov 25: G4L 0.509** (goodpjw2008's virtual natural-product tier line + source C) reproduces the public 0.509: our
 best, #497 of 5,960 (bronze; silver cut 0.509 is held by earlier ties, gold 0.520). G4V (v80np as a third tier scorer)
 0.505 (-0.004): v80np closed for good. Public-notebook watch runs at 05:40 / 18:40 UTC.
+Nov 29: G4X (G4L + ExtLib2 as a fourth APEX source) 0.496 (-0.013): extra library spectra of known structures promote
+wrong structures; dropped. External-library additions closed.
 
 Earlier (2026-11-12):
 
