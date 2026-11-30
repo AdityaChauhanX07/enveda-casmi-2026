@@ -239,7 +239,8 @@ best, #497 of 5,960 (bronze; silver cut 0.509 is held by earlier ties, gold 0.52
 Nov 29: G4X (G4L + ExtLib2 as a fourth APEX source) 0.496 (-0.013): extra library spectra of known structures promote
 wrong structures; dropped. External-library additions closed.
 Nov 30: G5L (koushikrudra's 0.511: tier kmax 1 + v80 as a tier scorer) 0.511, our best (#853; 690 teams tied at 0.511).
-Public 0.512 (ishankarnick: the 0.511 rewrite + parent-spectrum evidence in the tier) reviewed clean; G6R built, not pushed yet.
+Public 0.512 (ishankarnick: the 0.511 rewrite + parent-spectrum evidence in the tier) reviewed clean; G6R (a private
+copy) commit run clean (queued ~2 h), submitted 19:53 UTC (59172973); score due ~03:30 UTC Dec 1.
 
 Earlier (2026-11-12):
 
