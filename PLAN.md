@@ -238,6 +238,8 @@ best, #497 of 5,960 (bronze; silver cut 0.509 is held by earlier ties, gold 0.52
 0.505 (-0.004): v80np closed for good. Public-notebook watch runs at 05:40 / 18:40 UTC.
 Nov 29: G4X (G4L + ExtLib2 as a fourth APEX source) 0.496 (-0.013): extra library spectra of known structures promote
 wrong structures; dropped. External-library additions closed.
+Nov 30: G5L (koushikrudra's 0.511: tier kmax 1 + v80 as a tier scorer) 0.511, our best (#853; 690 teams tied at 0.511).
+Public 0.512 (ishankarnick: the 0.511 rewrite + parent-spectrum evidence in the tier) reviewed clean; G6R built, not pushed yet.
 
 Earlier (2026-11-12):
 
