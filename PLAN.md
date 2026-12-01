@@ -255,6 +255,7 @@ it + source C, built), and five more 0.514 notebooks reproducing the ICE/GL line
 G7L then G7P: G7L pushed 20:40 UTC (queued); G7P follows once G7L's commit run is done.
 G7L commit clean (fast mode), submitted 20:52 UTC (59223024); G7P pushed 20:52. G7R (G6R + the final ICE / GL cell)
 built and queued after G7P; its full commit run tests whether that cell really re-ranks.
+G7P commit clean, submitted 21:03 UTC (59223368); G7R pushed 21:03. Score checks 04:25 (G7L) / 04:35 (G7P) UTC Dec 2.
 
 Earlier (2026-11-12):
 
