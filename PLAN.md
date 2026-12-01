@@ -252,6 +252,7 @@ combination of the two newest public gains), G7M (exp356 + source C). Not pushed
 Dec 1 18:40 watch: public 0.517 (josepedrosolano: the 0.512 notebook + an analog channel whose code and ranker sit in
 a non-public dataset: not reproducible as is), 0.515 (dennis6886: exp356 + a documentation re-rank, +0.001; G7D =
 it + source C, built), and five more 0.514 notebooks reproducing the ICE/GL line. Plan unchanged: G7L, then G7P.
+G7L then G7P: G7L pushed 20:40 UTC (queued); G7P follows once G7L's commit run is done.
 
 Earlier (2026-11-12):
 
