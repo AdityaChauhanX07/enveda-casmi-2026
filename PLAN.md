@@ -244,6 +244,11 @@ copy) commit run clean (queued ~2 h), submitted 19:53 UTC (59172973).
 **Dec 1: G6R 0.512, our best** (#493 of 6,398; 327 teams tied at 0.512, so the silver cut ~#319 falls inside that
 tie; gold cut 0.529). Finals per 6b: G6R final 1 (the public notebook unchanged: junlaii's rewrite, reproduced 3 times,
 + parent spectra), G5L final 2 (0.511: the goodpjw2008 / koushikrudra code line + source C, within 0.004).
+Dec 1 05:40 watch: **public 0.514 x2** (adityaraj0612): exp355 = koushikrudra's 0.511 (our G5L base) + NPF + a final
+ICEBERG 2.1 + GLACIER re-rank of same-formula isomers in the top 25 (ms-pred MIT code, the ms-pred authors'
+MassSpecGym-trained weights, no NIST); exp356 = the same + NPX 0.38 + NLC (neutral-loss consistency), rank 1 locked.
+Reviewed clean. Built, not pushed: G7L (exp355 + source C), G7P (G7L + the 0.512's parent-spectrum tier cell: our
+combination of the two newest public gains), G7M (exp356 + source C). Not pushed yet.
 
 Earlier (2026-11-12):
 
