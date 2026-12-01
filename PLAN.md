@@ -256,6 +256,8 @@ G7L then G7P: G7L pushed 20:40 UTC (queued); G7P follows once G7L's commit run i
 G7L commit clean (fast mode), submitted 20:52 UTC (59223024); G7P pushed 20:52. G7R (G6R + the final ICE / GL cell)
 built and queued after G7P; its full commit run tests whether that cell really re-ranks.
 G7P commit clean, submitted 21:03 UTC (59223368); G7R pushed 21:03. Score checks 04:25 (G7L) / 04:35 (G7P) UTC Dec 2.
+G7R's full commit run shows the final ICE / GL cell really re-ranks (11 of 12 smoke lists, no rank-1 swaps) once the
+base stage has installed its site; submitted 21:42 UTC (59224237), score check 05:15 UTC Dec 2.
 
 Earlier (2026-11-12):
 
