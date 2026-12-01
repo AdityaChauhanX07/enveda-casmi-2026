@@ -249,6 +249,9 @@ ICEBERG 2.1 + GLACIER re-rank of same-formula isomers in the top 25 (ms-pred MIT
 MassSpecGym-trained weights, no NIST); exp356 = the same + NPX 0.38 + NLC (neutral-loss consistency), rank 1 locked.
 Reviewed clean. Built, not pushed: G7L (exp355 + source C), G7P (G7L + the 0.512's parent-spectrum tier cell: our
 combination of the two newest public gains), G7M (exp356 + source C). Not pushed yet.
+Dec 1 18:40 watch: public 0.517 (josepedrosolano: the 0.512 notebook + an analog channel whose code and ranker sit in
+a non-public dataset: not reproducible as is), 0.515 (dennis6886: exp356 + a documentation re-rank, +0.001; G7D =
+it + source C, built), and five more 0.514 notebooks reproducing the ICE/GL line. Plan unchanged: G7L, then G7P.
 
 Earlier (2026-11-12):
 
