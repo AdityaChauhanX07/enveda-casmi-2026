@@ -240,7 +240,10 @@ Nov 29: G4X (G4L + ExtLib2 as a fourth APEX source) 0.496 (-0.013): extra librar
 wrong structures; dropped. External-library additions closed.
 Nov 30: G5L (koushikrudra's 0.511: tier kmax 1 + v80 as a tier scorer) 0.511, our best (#853; 690 teams tied at 0.511).
 Public 0.512 (ishankarnick: the 0.511 rewrite + parent-spectrum evidence in the tier) reviewed clean; G6R (a private
-copy) commit run clean (queued ~2 h), submitted 19:53 UTC (59172973); score due ~03:30 UTC Dec 1.
+copy) commit run clean (queued ~2 h), submitted 19:53 UTC (59172973).
+**Dec 1: G6R 0.512, our best** (#493 of 6,398; 327 teams tied at 0.512, so the silver cut ~#319 falls inside that
+tie; gold cut 0.529). Finals per 6b: G6R final 1 (the public notebook unchanged: junlaii's rewrite, reproduced 3 times,
++ parent spectra), G5L final 2 (0.511: the goodpjw2008 / koushikrudra code line + source C, within 0.004).
 
 Earlier (2026-11-12):
 
