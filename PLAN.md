@@ -253,6 +253,8 @@ Dec 1 18:40 watch: public 0.517 (josepedrosolano: the 0.512 notebook + an analog
 a non-public dataset: not reproducible as is), 0.515 (dennis6886: exp356 + a documentation re-rank, +0.001; G7D =
 it + source C, built), and five more 0.514 notebooks reproducing the ICE/GL line. Plan unchanged: G7L, then G7P.
 G7L then G7P: G7L pushed 20:40 UTC (queued); G7P follows once G7L's commit run is done.
+G7L commit clean (fast mode), submitted 20:52 UTC (59223024); G7P pushed 20:52. G7R (G6R + the final ICE / GL cell)
+built and queued after G7P; its full commit run tests whether that cell really re-ranks.
 
 Earlier (2026-11-12):
 
