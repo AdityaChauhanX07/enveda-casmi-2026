@@ -261,6 +261,8 @@ base stage has installed its site; submitted 21:42 UTC (59224237), score check 0
 **Dec 2: G7L 0.514 and G7P 0.514, our best** (#548 of 6,484; 345 teams tied at 0.514, the silver cut ~#324 falls
 inside that tie; gold 0.531). Parent spectra add nothing on the exp355 line's public split (G7P = G7L). Finals per
 6b: G7L final 1; final 2 = the better of G6R (0.512) / G7R (pending) on the rewrite line.
+G7R 0.512 = G6R: the final ICE / GL re-rank runs but is neutral on the public split; the exp355 line's +0.003 came
+from NPF. Final 2 = G6R or G7R (both 0.512, rewrite line); decide Dec 10.
 
 Earlier (2026-11-12):
 
