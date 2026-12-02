@@ -263,6 +263,9 @@ inside that tie; gold 0.531). Parent spectra add nothing on the exp355 line's pu
 6b: G7L final 1; final 2 = the better of G6R (0.512) / G7R (pending) on the rewrite line.
 G7R 0.512 = G6R: the final ICE / GL re-rank runs but is neutral on the public split; the exp355 line's +0.003 came
 from NPF. Final 2 = G6R or G7R (both 0.512, rewrite line); decide Dec 10.
+Dec 2 18:40 watch: public 0.517 now reproducible (dennis6886 = V66AG with the analog files embedded, verified
+identical) and 0.516 (shalukumari456 = G6R's base + NPX 0.38 + NLC + documentation re-rank + guarded ICE / GL).
+G8D / G8S (plain private copies) built.
 
 Earlier (2026-11-12):
 
