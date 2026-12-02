@@ -258,6 +258,9 @@ built and queued after G7P; its full commit run tests whether that cell really r
 G7P commit clean, submitted 21:03 UTC (59223368); G7R pushed 21:03. Score checks 04:25 (G7L) / 04:35 (G7P) UTC Dec 2.
 G7R's full commit run shows the final ICE / GL cell really re-ranks (11 of 12 smoke lists, no rank-1 swaps) once the
 base stage has installed its site; submitted 21:42 UTC (59224237), score check 05:15 UTC Dec 2.
+**Dec 2: G7L 0.514 and G7P 0.514, our best** (#548 of 6,484; 345 teams tied at 0.514, the silver cut ~#324 falls
+inside that tie; gold 0.531). Parent spectra add nothing on the exp355 line's public split (G7P = G7L). Finals per
+6b: G7L final 1; final 2 = the better of G6R (0.512) / G7R (pending) on the rewrite line.
 
 Earlier (2026-11-12):
 
