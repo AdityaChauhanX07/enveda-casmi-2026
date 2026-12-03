@@ -266,6 +266,9 @@ from NPF. Final 2 = G6R or G7R (both 0.512, rewrite line); decide Dec 10.
 Dec 2 18:40 watch: public 0.517 now reproducible (dennis6886 = V66AG with the analog files embedded, verified
 identical) and 0.516 (shalukumari456 = G6R's base + NPX 0.38 + NLC + documentation re-rank + guarded ICE / GL).
 G8D / G8S (plain private copies) built.
+Dec 3 05:40 watch: **public 0.520** (kozykappa) = the verified 0.517 copy + the formula_consensus documentation
+re-rank + guarded ICE / GL v2 (all reviewed cells). G8K (plain copy) built. Plan: G8K, then G8D as the
+finals hedge (same base without the rank-1 documentation re-rank, within 0.004).
 
 Earlier (2026-11-12):
 
