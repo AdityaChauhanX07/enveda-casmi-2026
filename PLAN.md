@@ -271,6 +271,7 @@ re-rank + guarded ICE / GL v2 (all reviewed cells). G8K (plain copy) built. Plan
 finals hedge (same base without the rank-1 documentation re-rank, within 0.004).
 G8K then G8D: G8K pushed 06:07 UTC Dec 3; queued 2 h on Kaggle's T4 backlog (as G6R was), running from 08:08 UTC. Commit run done 08:53: every stage ran, no errors; its stage lines and its submission.csv (sha256) are identical to the public 0.520 run's. G8K submitted 08:54 UTC (59294819); G8D pushed 08:54 UTC (queued). Score check 16:25 UTC. G8D commit run 08:55-09:39: identical stage lines, proof JSON and submission.csv (sha256) to the public 0.517 run; submitted 09:40 UTC (59296363); score check 17:10 UTC.
 **Dec 3: G8K 0.520, our best** (#475 of 6,669; 130 teams above 0.520 and 361 tied at it, so the silver cut #333 falls inside that tie; gold cut #23 0.534; bronze #666 0.517). Finals per 6b: G8K final 1 (kozykappa's public notebook unchanged; its commit output is byte-identical to the public run's); final 2 = G8D if it scores within 0.004 (pending).
+G8D 0.517 (59296363) = dennis6886's public 0.517: the same V66AG base without the rank-1 documentation re-rank and ICE / GL v2, so those two cells are worth +0.003 on the public split (about one molecule). Finals per 6b: G8K final 1, G8D final 2 (within 0.004); decide Dec 10.
 
 Earlier (2026-11-12):
 
