@@ -269,7 +269,7 @@ G8D / G8S (plain private copies) built.
 Dec 3 05:40 watch: **public 0.520** (kozykappa) = the verified 0.517 copy + the formula_consensus documentation
 re-rank + guarded ICE / GL v2 (all reviewed cells). G8K (plain copy) built. Plan: G8K, then G8D as the
 finals hedge (same base without the rank-1 documentation re-rank, within 0.004).
-G8K then G8D: G8K pushed 06:07 UTC Dec 3; queued 2 h on Kaggle's T4 backlog (as G6R was), running from 08:08 UTC. Commit run done 08:53: every stage ran, no errors; its stage lines and its submission.csv (sha256) are identical to the public 0.520 run's. G8K submitted 08:54 UTC (59294819); G8D pushed 08:54 UTC (queued). Score check 16:25 UTC.
+G8K then G8D: G8K pushed 06:07 UTC Dec 3; queued 2 h on Kaggle's T4 backlog (as G6R was), running from 08:08 UTC. Commit run done 08:53: every stage ran, no errors; its stage lines and its submission.csv (sha256) are identical to the public 0.520 run's. G8K submitted 08:54 UTC (59294819); G8D pushed 08:54 UTC (queued). Score check 16:25 UTC. G8D commit run 08:55-09:39: identical stage lines, proof JSON and submission.csv (sha256) to the public 0.517 run; submitted 09:40 UTC (59296363); score check 17:10 UTC.
 
 Earlier (2026-11-12):
 
