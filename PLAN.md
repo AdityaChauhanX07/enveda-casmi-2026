@@ -269,7 +269,7 @@ G8D / G8S (plain private copies) built.
 Dec 3 05:40 watch: **public 0.520** (kozykappa) = the verified 0.517 copy + the formula_consensus documentation
 re-rank + guarded ICE / GL v2 (all reviewed cells). G8K (plain copy) built. Plan: G8K, then G8D as the
 finals hedge (same base without the rank-1 documentation re-rank, within 0.004).
-G8K then G8D: G8K pushed 06:07 UTC Dec 3 (queued).
+G8K then G8D: G8K pushed 06:07 UTC Dec 3; queued 2 h on Kaggle's T4 backlog (as G6R was), running from 08:08 UTC.
 
 Earlier (2026-11-12):
 
