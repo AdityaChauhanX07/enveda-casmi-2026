@@ -1,0 +1,16 @@
+{
+ "slug": "casmi26-g9m-0522-lock-an2",
+ "subs": [
+  [
+   "ICEGL_GL_POLICY = 'H1N1'   # 'H1N1' | 'N1' | 'AS355' (= exp355 GL input)\n",
+   "ICEGL_GL_POLICY = 'H1N1'   # 'H1N1' | 'N1' | 'AS355' (= exp355 GL input)\nFUSE_KEEP1, FUSE_W_ICE, FUSE_W_GL = True, 0.5, 0.5  # patched\n"
+  ],
+  [
+   "                _ice_m, _gl_m = _ice_out.get(_mid, {}), _gl_out.get(_mid, {})\n                _order = _gl_fuse.rerank_multi(_top25, None, _base_scores, _fms,\n                                               [_ice_m if isinstance(_ice_m, dict) else {}, _gl_m if isinstance(_gl_m, dict) else {}],\n                                               [0.5, 0.5], top_n=25, min_covered=2)\n                _reordered = [_top25[i] for i in _order]\n",
+   "                _ice_m, _gl_m = _ice_out.get(_mid, {}), _gl_out.get(_mid, {})\n                _wice = [FUSE_W_ICE, FUSE_W_GL]\n                if FUSE_KEEP1 and len(_top25) > 2:\n                    _rest = _top25[1:]\n                    _order = _gl_fuse.rerank_multi(_rest, None, [1.0 / (i + 2) for i in range(len(_rest))], _fms[1:],\n                                                   [_ice_m if isinstance(_ice_m, dict) else {}, _gl_m if isinstance(_gl_m, dict) else {}],\n                                                   _wice, top_n=len(_rest), min_covered=2)\n                    _reordered = [_top25[0]] + [_rest[i] for i in _order]\n                else:\n                    _order = _gl_fuse.rerank_multi(_top25, None, _base_scores, _fms,\n                                                   [_ice_m if isinstance(_ice_m, dict) else {}, _gl_m if isinstance(_gl_m, dict) else {}],\n                                                   _wice, top_n=25, min_covered=2)\n                    _reordered = [_top25[i] for i in _order]\n"
+  ]
+ ],
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}
