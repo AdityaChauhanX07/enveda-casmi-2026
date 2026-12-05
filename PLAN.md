@@ -282,6 +282,8 @@ Dec 5 06:06 UTC: G9L scored 0.522 (#382 of 6,838; silver cut #341 at 0.522 insid
 
 Dec 5 06:56 UTC: G9M scored 0.521 (AN2 under the lock: -0.001 vs G9L). Second-final candidate is now G9P (lock + Pair23, ranks 2-3 only); G9Q dropped with AN2.
 
+Dec 5 18:49 UTC: public 0.524 = STRAT (weak molecules keep their list from before the overlay, AN2 and ICE / GL). Finals plan: G10S (STRAT copy + clean-up) as the floor, G10P (G10S + Pair23 after STRAT) as the second final, G9L (0.522) as the fallback. Both built from tools/specs/g10s.json and g10p.json; pushed only after a final check, one GPU commit at a time.
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,

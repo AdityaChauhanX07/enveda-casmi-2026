@@ -1,0 +1,6 @@
+{
+ "slug": "casmi26-g10s-0524-strat",
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}
