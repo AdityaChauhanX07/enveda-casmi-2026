@@ -278,6 +278,8 @@ Dec 4: ozertuu ran G9A's recipe publicly (AN2 + AS355): 0.521, so the two +0.001
 
 Dec 5: G9L 59364378 and G9M 59365470 submitted Dec 4. Frontier still 0.522; the one new public signal is jaxa623's Pair23 (catalogue evidence swaps ranks 2 / 3 after ICE / GL; NP-panel +0.004 out of fold, public +0.001). Built, not pushed: G9P = G9L + Pair23, G9Q = G9M + Pair23 (fail-closed guard added). Finals logic: G9L as the floor; the second final is the stack with the best chance of beating the 0.522 copy block (G9Q if G9M holds 0.521+, else G9P).
 
+Dec 5 06:06 UTC: G9L scored 0.522 (#382 of 6,838; silver cut #341 at 0.522 inside a 263-team tie ordered by submission time). Final 1 = G9L (floor). Final 2 = the variant with the best chance of beating the copy block on the private split (G9M scoring; G9Q / G9P next).
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,
