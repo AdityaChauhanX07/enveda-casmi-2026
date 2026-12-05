@@ -280,6 +280,8 @@ Dec 5: G9L 59364378 and G9M 59365470 submitted Dec 4. Frontier still 0.522; the 
 
 Dec 5 06:06 UTC: G9L scored 0.522 (#382 of 6,838; silver cut #341 at 0.522 inside a 263-team tie ordered by submission time). Final 1 = G9L (floor). Final 2 = the variant with the best chance of beating the copy block on the private split (G9M scoring; G9Q / G9P next).
 
+Dec 5 06:56 UTC: G9M scored 0.521 (AN2 under the lock: -0.001 vs G9L). Second-final candidate is now G9P (lock + Pair23, ranks 2-3 only); G9Q dropped with AN2.
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,
