@@ -276,6 +276,8 @@ Dec 3 evening: public 0.521 x2 (kozykappa: GLACIER input policy AS355; koushikru
 
 Dec 4: ozertuu ran G9A's recipe publicly (AN2 + AS355): 0.521, so the two +0.001 steps do not add. Public 0.522 x3 (jiyuhao1213 v214, mizeroluckygall 'safe isomer fusion, leader locked', identical code; jiyuhao1213 v215 adds AS355 and weights 0.65): kozy520 with one change in the last cell, ICE / GL re-ranks ranks 2-25 only and rank 1 stays. It agrees with banany338's ICE / GL x2 test (0.504: its rank-1 swaps are mostly wrong) and koushikrudra's 0.519 (ranks 2-25 only). Built, not pushed: **G9L** = the 0.522 + metric-key clean-up (the new floor), **G9M** = koushikrudra's 0.521 (AN2 + overlay guard) with the leader lock + clean-up (the principled variant; under the lock AN2 only adds recall at rank 2). G9L / G9M replace G9A / G9T in the queue.
 
+Dec 5: G9L 59364378 and G9M 59365470 submitted Dec 4. Frontier still 0.522; the one new public signal is jaxa623's Pair23 (catalogue evidence swaps ranks 2 / 3 after ICE / GL; NP-panel +0.004 out of fold, public +0.001). Built, not pushed: G9P = G9L + Pair23, G9Q = G9M + Pair23 (fail-closed guard added). Finals logic: G9L as the floor; the second final is the stack with the best chance of beating the 0.522 copy block (G9Q if G9M holds 0.521+, else G9P).
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,

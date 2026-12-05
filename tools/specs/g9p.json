@@ -1,0 +1,13 @@
+{
+ "slug": "casmi26-g9p-0522-lock-pair23",
+ "subs": [
+  [
+   "    priors=catalogue(pool,annotation,keys)\n",
+   "    priors=catalogue(pool,annotation,keys)\n    # Share catalogue evidence with the final pair decision. Preserve missing annotations.\n    global _pair_priors\n    _pair_priors = {}\n    for seq in lists:\n        for smi in seq[:25]:\n            ik = identify(smi)[0]\n            if ik and ik in priors:\n                sid, pmid, refs = priors[ik][:3]\n                _pair_priors[smi] = (ik, float(pmid), float(sid), float(refs))\n"
+  ]
+ ],
+ "append": [
+  "tools/cells/pair23.py",
+  "tools/cells/metric_dedup.py"
+ ]
+}
