@@ -288,6 +288,8 @@ Dec 6 18:40 UTC: public 0.526 = the STRAT notebook + six-scorer isomer fusion wi
 
 Dec 7 05:40 UTC: public 0.527 = the 0.526 notebook + analog neighbours 8 -> 12 (kozykappa, dennis6886). We are #1217; silver cut 0.526, bronze cut 0.524. The floor is now G11K (kozykappa 0.527 copy + clean-up, tools/specs/g11k.json).
 
+Dec 7 18:40 UTC: public 0.531 = the 0.527 notebook + a neural rank-1 swap on at most 15 ICE-blind lists (sanpier). We are #1426; silver cut 0.527, bronze cut 0.526. Finals plan: G12S (sanpier 0.531 copy + clean-up, tools/specs/g12s.json) and G11K (0.527 copy, no swap) as the hedge.
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,
