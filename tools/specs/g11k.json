@@ -1,0 +1,6 @@
+{
+ "slug": "casmi26-g11k-0527-6p-keep1-n12",
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}

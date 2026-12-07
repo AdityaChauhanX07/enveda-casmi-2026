@@ -286,6 +286,8 @@ Dec 5 18:49 UTC: public 0.524 = STRAT (weak molecules keep their list from befor
 
 Dec 6 18:40 UTC: public 0.526 = the STRAT notebook + six-scorer isomer fusion with rank 1 locked (jnliang e160; four CC0 scorer datasets, said to be trained on the competition's train.parquet). We are #1074 at 0.522; bronze and silver cuts are both 0.524. The floor is now G11J (e160 copy + clean-up, tools/specs/g11j.json); a Pair23 variant on it needs a new build path (the overlay sits inside a zlib-packed cell).
 
+Dec 7 05:40 UTC: public 0.527 = the 0.526 notebook + analog neighbours 8 -> 12 (kozykappa, dennis6886). We are #1217; silver cut 0.526, bronze cut 0.524. The floor is now G11K (kozykappa 0.527 copy + clean-up, tools/specs/g11k.json).
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,
