@@ -290,6 +290,8 @@ Dec 7 05:40 UTC: public 0.527 = the 0.526 notebook + analog neighbours 8 -> 12 (
 
 Dec 7 18:40 UTC: public 0.531 = the 0.527 notebook + a neural rank-1 swap on at most 15 ICE-blind lists (sanpier). We are #1426; silver cut 0.527, bronze cut 0.526. Finals plan: G12S (sanpier 0.531 copy + clean-up, tools/specs/g12s.json) and G11K (0.527 copy, no swap) as the hedge.
 
+Dec 8 19:45 UTC: 923 teams tie at public 0.531 and both medal cuts fall inside the tie; an exact copy submitted now ranks about #1117 and stays at the back of the same tie on the private board. Main final plan: G12W (the 0.531 notebook with the rank-1 swap skipped on weak lists, tools/specs/g12w.json), which equals the copy unless a weak list fires and can then only lose where a weak list's challenger is the answer. Second final open: G11K (no-swap hedge) or a second variant.
+
 Earlier (2026-11-12):
 
 1. Pull alexchilton `casmi26-lb-0-480-neural-ensemble` (`kaggle kernels pull -m`), re-id to own account,
