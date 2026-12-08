@@ -1,0 +1,16 @@
+{
+ "slug": "casmi26-g12w-0531-swap-nonweak",
+ "subs": [
+  [
+   "C2_ARM = 'a'\n",
+   "C2_ARM = 'a'\nC2_SKIP_WEAK = True         # ours: weak lists (STRAT's group: answer at rank 1 or absent) keep their leader; no backfill\n"
+  ],
+  [
+   "        sel = fires[C2_ARM]\n",
+   "        sel = fires[C2_ARM]\n        if C2_SKIP_WEAK and wk is not None:                         # ours: drop weak lists from the fired set\n            audit['skipped_weak'] = [e['mid'] for e in sel if e.get('weak')]\n            sel = [e for e in sel if not e.get('weak')]\n"
+  ]
+ ],
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}
