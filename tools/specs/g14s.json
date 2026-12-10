@@ -1,0 +1,7 @@
+{
+ "slug": "casmi26-g14s-0532-iter17",
+ "subs": [],
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}

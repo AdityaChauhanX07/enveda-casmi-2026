@@ -1,0 +1,20 @@
+{
+ "slug": "casmi26-g14c-0532-iter17-arm-c-real",
+ "subs": [
+  [
+   "C2_ARM = 'a'\n",
+   "C2_ARM = 'a'\nC2_C_REAL = True            # ours: arm c real: where the VT x analog merge changed rank 1 and all 4 neural scorers score the old leader higher, the old leader goes back to rank 1 and the merge's leader to rank 2\n"
+  ],
+  [
+   "            fires[arm], stats[arm] = e[:C2_CAP], dict(s, eligible=len(e), fired=min(len(e), C2_CAP))\n",
+   "            _cap = 25 if arm == 'c' else C2_CAP                       # ours: arm c keeps its own cap (25), not arm a's 15\n            fires[arm], stats[arm] = e[:_cap], dict(s, eligible=len(e), fired=min(len(e), _cap))\n"
+  ],
+  [
+   "        sel = fires[C2_ARM]\n",
+   "        _c3 = [dict(e, lead=e['chal'], chal=e['lead']) for e in fires['c']         # ours: arm c real, 4 of 4 neural scorers\n               if C2_C_REAL and e.get('neural_scored') == 4 and e.get('neural_for_pre') == 4 and e.get('pre_rank_final', 0) > 1]\n        _sa = {e['mid'] for e in fires['a']}\n        sel = list(fires['a']) + [e for e in _c3 if e['mid'] not in _sa]          # arm a as in the 0.531, then arm c (a wins overlaps)\n        audit['c_real'] = [e['mid'] for e in sel if e['mid'] not in _sa]\n        assert len({e['mid'] for e in sel}) == len(sel)\n"
+  ]
+ ],
+ "append": [
+  "tools/cells/metric_dedup.py"
+ ]
+}
