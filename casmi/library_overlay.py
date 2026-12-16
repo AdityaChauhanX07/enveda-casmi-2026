@@ -5,7 +5,7 @@ query. So a candidate whose public reference spectra with the query's adduct ALL
 spectrum (best cosine < tau) is very unlikely to be the answer. Such candidates move down `down` places (or to
 the end with down < 0); every other candidate keeps its relative order, and no candidate is added or removed.
 
-Panel (experiments/library_overlay_panel.py, 250 np-examples, the answer's own spectra hidden): best same-adduct
+Panel (analysis/library_overlay_panel.py, 250 np-examples, the answer's own spectra hidden): best same-adduct
 cosine < 0.5 for 1 % of answers measured in another library vs 48 % of wrong candidates with reference spectra.
 """
 from __future__ import annotations

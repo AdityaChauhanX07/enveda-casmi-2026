@@ -1,0 +1,51 @@
+n,submitted_utc,submission_id,kernel,kernel_version,public_score,private_score,final_pick,description
+1,2026-11-11 23:40,58253021,casmi26-fork-ozertuu-v21,1,,,0,Fork A: ozertuu v21 unchanged (original pinned image)
+2,2026-11-11 23:40,58253022,casmi26-fork-alexchilton-0487,1,0.487,0.358,0,Fork B (control): alexchilton 0.487 unchanged (original pinned image)
+3,2026-11-12 02:26,58257995,casmi26-a2-ozertuu-fixed,1,0.486,0.355,0,Fork A fixed: ozertuu layers + Fork B model-swap cell and image; smoke run passed all stages
+4,2026-11-12 02:49,58258520,casmi26-a3-ozertuu-net,1,0.486,0.356,0,"A/B vs 58257995: fixed Fork A + networking overlay (lam 4, cos>=0.6, 8 matches); smoke run passed"
+5,2026-11-14 03:23,58329908,casmi26-a7-ozertuu-k4,2,0.412,0.265,0,"a7: Fork A + networking + class-3 generators (docrank, 4 relatives)"
+6,2026-11-15 01:04,58362599,casmi26-a8n-ozertuu-net-lib,1,0.485,0.354,0,"a8n: Fork A + networking + library-consistency overlay (tau 0.5, down 3, min_ref 3); A/B vs a3"
+7,2026-11-16 00:45,58408401,casmi26-a9-ozertuu-lib-safe,1,0.481,0.348,0,"a9: a8n + guarded class-3 generator (never rank 1, one product per list); A/B vs a8n"
+8,2026-11-16 07:18,58421174,casmi26-c1-compliant,2,0.238,0.230,0,C1 compliant: own PubChem index + fold-safe FPNets + doc 0.25 + library-hit bonus + networking + library overlay (CPU)
+9,2026-11-16 07:23,58421342,casmi26-c1n-compliant-neural,2,0.239,0.232,0,"C1n: C1 + sanpier spectrum model, top-25 rank fusion 1/(3+r) + 0.25/(3+nr) (CPU); A/B vs C1"
+10,2026-11-16 08:15,58422866,casmi26-c1s-compliant-spec2mol,1,0.278,0.270,0,"C1s: C1 + spec2mol over each whole shortlist, pooled scale, gamma 0.75 (CPU); A/B vs C1"
+11,2026-11-16 17:03,58438200,casmi26-c1d-compliant-docfree,1,0.320,0.299,0,"C1d: no documentation weight, NP bonus 5 (COCONUT/LOTUS/NPAtlas or library hit), NP-aware window, spec2mol 0.75 (CPU); vs C1s 0.278"
+12,2026-11-17 00:02,58448525,casmi26-f6-np-docfree,1,0.451,0.333,0,"F6: fork a3 without documentation, natural-product-aware (PubChem prior = membership only +3.0; pool re-rank and final merge documentation-free); vs a3 0.486"
+13,2026-11-17 00:02,58448531,casmi26-f2-docfree,1,0.451,0.333,0,"F2: fork a3, POP_W 0 + POP_LAM 0 + POOLPOP_MU 0 (documentation and the PubChem NP bonus off); vs a3 0.486"
+14,2026-11-17 00:03,58448537,casmi26-f7-s2m,1,0.478,0.355,0,F7: fork a3 + spec2mol 0.5 as a third neural opinion (documentation kept); vs a3 0.486
+15,2026-11-17 00:03,58448554,casmi26-c1lib-probe,1,0.141,0.141,0,Probe: library-only lists (train.parquet hits >= 0.5); reads as ~0.91 x class-1 share
+16,2026-11-17 00:03,58448562,casmi26-c1j-compliant,1,0.347,0.306,0,"C1j compliant: C1d + COCONUT-only candidates, library-hit weight 12, fragments, hits >= 0.95 first (CPU); vs C1d 0.320"
+17,2026-11-18 00:03,58486086,casmi26-c1p-compliant,2,0.332,0.307,0,"C1p compliant: C1j + shortlists 150/150 + DreaMS analogue overlay (forward only, lambda 1.5; own spectra excluded except library matches; damped z; positive mode) (CPU); vs C1j 0.347"
+18,2026-11-18 00:03,58486089,casmi26-c1q-compliant,2,0.330,0.317,0,C1q compliant: C1p with documentation weight 0.25 (CPU); vs C1p
+19,2026-11-18 00:03,58486093,casmi26-c1r-compliant,1,0.325,0.308,0,"C1r compliant: C1p + reverse DreaMS support (lambda 1.0, rho 0.75) (CPU); vs C1p"
+20,2026-11-18 00:03,58486100,casmi26-c1t-compliant,1,0.329,0.319,0,C1t compliant: documentation 0.25 + forward lambda 0.5 + reverse rho 0.75 (CPU); vs C1q
+21,2026-11-18 02:33,58491311,casmi26-c1u-compliant,1,0.347,0.306,0,C1u compliant: C1j + shortlists 150/150 only (no DreaMS overlay) (CPU); isolates the shortlist change in C1p
+22,2026-11-19 00:03,58530660,casmi26-c1v-compliant,1,0.332,0.317,0,"C1v compliant: C1j + DreaMS in-test network (test molecules linked by DreaMS cosine >= 0.6, mu 1; no public references) (CPU); vs C1j 0.347"
+23,2026-11-19 00:03,58530667,casmi26-c1w-compliant,1,0.340,0.312,0,"C1w compliant: C1j + DreaMS in-test network (cosine >= 0.7, mu 2) (CPU); vs C1j 0.347"
+24,2026-11-19 06:05,58544641,casmi26-c1x-compliant,1,0.336,0.311,0,C1x compliant: C1u + public kit spectrum scorer (16 epochs) fused over each whole shortlist at 0.5 (CPU); vs C1u 0.347
+25,2026-11-19 06:05,58544643,casmi26-c1z-compliant,1,0.334,0.306,0,"C1z compliant: C1u + the fork's second scorer v80 (kit, 52 epochs) fused at 0.5 (CPU); vs C1x, and the baseline for C1y (S2)"
+26,2026-11-19 08:06,58550067,casmi26-c1y-compliant,1,0.352,0.310,0,"C1y compliant: C1u + S2 scorer (kit architecture, PubChem isomer negatives, 80 epochs) fused at 0.5 (CPU); vs C1z (v80) and C1x"
+27,2026-11-21 00:16,58641686,casmi26-t2-tae495-s2,1,0.482,0.366,0,T2: taeyangg4 0.495 with S2 in place of v80
+28,2026-11-21 11:41,58664622,casmi26-t1-tae495,1,0.495,0.367,0,T1: taeyangg4 0.495 notebook unchanged
+29,2026-11-21 20:15,58685493,casmi26-t1l-xlib3,1,0.495,0.367,0,T1L: T1 + open-library spectra of structures outside train (casmi26-xlib3 v2) as a third external-library source
+30,2026-11-22 21:36,58743343,casmi26-g1l-0498-xlib3,1,0.498,0.368,0,G1L: goodpjw2008 0.498 stack (APRIOR + UNIQ + overlay checks) + open-library spectra outside train (casmi26-xlib3 v2)
+31,2026-11-22 22:41,58745270,casmi26-g2l-0501-xlib3,1,0.501,0.367,0,G2L: goodpjw2008 v2 0.501 recipe (FR after P5 + E180X + APRIOR + UNIQ) + open-library spectra outside train (casmi26-xlib3 v2)
+32,2026-11-23 05:32,58761331,casmi26-g3l-0505-xlib3,1,0.505,0.365,0,G3L: kozykappa 0.505 code (goodpjw2008 v2 + NPX natural-product likeness) + open-library spectra outside train (casmi26-xlib3 v2)
+33,2026-11-23 06:52,58764879,casmi26-g2n-0501-v80np,1,0.487,0.366,0,G2N: G2L (0.501 recipe + open-library spectra) with the v80 scorer replaced by v80np (v80 + 12 epochs drawing natural products 4x)
+34,2026-11-23 07:01,58765304,casmi26-g3n-0505-v80np,1,0.491,0.366,0,G3N: G3L (kozykappa 0.505 code with NPX + open-library spectra) with the v80 scorer replaced by v80np (v80 + 12 epochs drawing natural products 4x)
+35,2026-11-23 19:29,58792400,casmi26-g3r-0505-npr,1,0.505,0.365,0,G3R: G3L (0.505 code + open-library spectra) + NPR: ranks 2-25 re-ordered by v80np's change of opinion vs v80 (lam 0.5); v80 keeps the scorer slot
+36,2026-11-25 00:04,58856124,casmi26-g4l-0509-xlib3,1,0.509,0.357,0,G4L: goodpjw2008 0.509 (virtual natural-product tier + E180X 1.1 + NIST-row filter) + open-library spectra outside train (casmi26-xlib3 v2)
+37,2026-11-25 02:37,58862263,casmi26-g4v-0509-v80np,1,0.505,0.357,0,G4V: G4L (0.509 virtual NP tier + source C) with v80np added as a third tier scorer (weight 0.125); v80 keeps the main slot
+38,2026-11-29 08:40,59094091,casmi26-g4x-0509-extlib2,1,0.496,0.353,0,"G4X: G4L (0.509 virtual NP tier + source C) + ExtLib2 as source D of the external-library step (487k GNPS2 / MassBank / MSnLib spectra, NIST-named rows dropped)"
+39,2026-11-30 02:28,59134556,casmi26-g5l-0511-xlib3,1,0.511,0.362,0,"G5L: koushikrudra 0.511 (virtual NP tier kmax 1 + v80 as a third tier scorer, E180X 1.0) + open-library spectra outside train (casmi26-xlib3 v2)"
+40,2026-11-30 19:53,59172973,casmi26-g6r-0512-ps,1,0.512,0.358,0,G6R: ishankarnick public 0.512 (0.511 rewrite + parent-spectrum evidence in the virtual NP tier)
+41,2026-12-01 20:52,59223024,casmi26-g7l-0514-xlib3,1,0.514,0.366,0,G7L: adityaraj0612 public 0.514 (exp355: koushikrudra 0.511 + NPF + ICEBERG/GLACIER same-formula isomer re-rank) + source C
+42,2026-12-01 21:03,59223368,casmi26-g7p-0514-ps-xlib3,1,0.514,0.365,0,G7P: G7L (public 0.514 exp355 + source C) + the 0.512's parent-spectrum evidence in the virtual NP tier
+43,2026-12-01 21:42,59224237,casmi26-g7r-0512-ps-icegl,1,0.512,0.362,0,"G7R: G6R (ishankarnick public 0.512, parent-spectrum evidence) + the 0.514's final ICEBERG/GLACIER same-formula isomer re-rank"
+44,2026-12-03 08:54,59294819,casmi26-g8k-0520-v66ag-fc,1,0.520,0.363,0,G8K: kozykappa public 0.520 (V66AG 0.517 reproduction + formula_consensus documentation re-rank + guarded ICE/GL v2)
+45,2026-12-03 09:40,59296363,casmi26-g8d-0517-v66ag,1,0.517,0.365,0,G8D: dennis6886 public 0.517 (verified V66AG copy: analog channel + VT agreement bonus + tail restore)
+46,2026-12-04 22:26,59364378,casmi26-g9l-0522-leader-lock,1,0.522,0.360,0,"G9L: public 0.522 leader-locked ICE/GL (kozykappa 0.520 + ICE/GL on ranks 2-25 only, rank 1 kept) + metric-key clean-up"
+47,2026-12-04 23:15,59365470,casmi26-g9m-0522-lock-an2,1,0.521,0.359,0,G9M: koushikrudra 0.521 (AN2 analog rank-2 insert + overlay guard) with the 0.522 leader-locked ICE/GL + metric-key clean-up
+48,2026-12-08 20:16,59564628,casmi26-g12s-0531-neural-r1-swap,1,0.531,0.364,1,G12S: public 0.531 neural rank-1 swap (sanpier) + metric-key clean-up
+49,2026-12-08 23:06,59569893,casmi26-g11k-0527-6p-keep1-n12,1,0.527,0.362,0,G11K: public 0.527 six-scorer fusion + analog neighbours 12 + metric-key clean-up
+50,2026-12-09 01:14,59575266,casmi26-g12x-0531-nonweak-strat-r1,1,0.529,0.366,1,"G12X: public 0.531 neural rank-1 swap, swap kept off weak lists, weak lists keep the snapshot's leader with ranks 2-25 from the e160 cell + metric-key clean-up"

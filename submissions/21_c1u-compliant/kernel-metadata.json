@@ -1,0 +1,29 @@
+{
+  "id": "adityachauhanx/casmi26-c1u-compliant",
+  "id_no": 145695328,
+  "title": "casmi26 c1u compliant",
+  "code_file": "casmi26-c1u-compliant.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "pri2si17/coconut-natural-products-2026-09",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "kernel_sources": [
+    "adityachauhanx/casmi26-pubchem-index-build"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:0717e81990be591f8c5f98f033d29ab23e9ffde057e5b3a6bd4371f93969e962",
+  "machine_shape": "None"
+}

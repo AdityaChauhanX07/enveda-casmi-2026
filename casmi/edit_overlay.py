@@ -3,7 +3,7 @@
 For a test molecule B with a spectral neighbour A whose neutral mass differs by a known modification, the edit
 (or its reverse) is applied to A's top candidates. A product enters B's top 3 only where it beats B's own
 candidates on the fold-safe FPNet z-score plus a bonus BETA (B's candidates also get 0.4 * documentation).
-The stack's own candidates keep their relative order. Panel check (experiments/neighbour_edit_gate.py --reverse
+The stack's own candidates keep their relative order. Panel check (analysis/neighbour_edit_gate.py --reverse
 --top3, bonus 3): class-2 lists -0.0044, class-3 lists +0.057, break-even at ~7 % class 3.
 """
 from __future__ import annotations
@@ -25,16 +25,16 @@ PARAMS = dict(cos_min=0.5, min_matches=4, top_neighbour=3, beta=3.0, w_doc=0.4, 
               window_ppm=10.0, window_sample=200, mass_tol=0.003, max_seconds=1200, device="cuda", tol=0.01,
               top_n=60, min_rel=0.01, seed=0,
               # PubChem-relative products (class 3): one edit away from the best relatives in PubChem windows M -/+ d
-              # panel (experiments/pubchem_relatives_merge.py): rel_beta 0 + 0.2 * relative's doc -> class-2 lists 0.0000,
+              # panel (analysis/pubchem_relatives_merge.py): rel_beta 0 + 0.2 * relative's doc -> class-2 lists 0.0000,
               # class-3 lists +0.053, net +0.013 at 25 % class 3 (halves +0.007 / +0.020)
               # + 0.5 * log(number of distinct relative/edit routes to the product). Selection grid on the panel
-              # (experiments/relatives_cache.py eval/eval2): pre-filter 150 best-documented rows per window, 40 fully
+              # (analysis/relatives_cache.py eval/eval2): pre-filter 150 best-documented rows per window, 40 fully
               # scored, top 3, relative doc weight 0.15 -> answers rebuilt 138/250, class-2 -0.0002 (1 hurt),
               # class-3 +0.194 (halves 0.162 / 0.226)
               relatives=0, rel_beta=0.0, rel_w_doc=0.15, rel_w_sup=0.5, rel_w_loss=0.0, rel_n_doc=150, rel_n_full=40,
               rel_k=3, rel_seconds=1800,
               # rows fully scored per window = rel_n_full best by the ECFP4 pass + the rel_n_docrank best-documented rows
-              # (a6 candidate, experiments/relatives_cache.py selection: 20 + 20 -> 157 answers rebuilt vs 143, class-3
+              # (a6 candidate, analysis/relatives_cache.py selection: 20 + 20 -> 157 answers rebuilt vs 143, class-3
               # 0.196 -> 0.232 with fewer fingerprints; default 0 keeps the a5/b5 behaviour)
               rel_n_docrank=0,
               # neighbour products: "doc" = z + nb_beta + nb_w_doc * source doc + nb_w_sup * log(routes); panel, 2 draws at
@@ -42,12 +42,12 @@ PARAMS = dict(cos_min=0.5, min_matches=4, top_neighbour=3, beta=3.0, w_doc=0.4, 
               nb_score="doc", nb_beta=0.0, nb_w_doc=0.2, nb_w_sup=0.5,
               # rel_exclude_nb=0: the PubChem-relative search also scores structures the neighbour edits proposed and the
               # insertion step keeps the better-scored entry per structure (+ agree_bonus when both generators proposed
-              # it). Panel (experiments/agreement_replay.py): class-3 0.185 -> 0.205 with class-2 unchanged (-0.0060);
+              # it). Panel (analysis/agreement_replay.py): class-3 0.185 -> 0.205 with class-2 unchanged (-0.0060);
               # a bonus of 0.5 / 1 / 2 costs class 2 -0.008 / -0.012 / -0.025, so the bonus stays 0
               rel_exclude_nb=0, agree_bonus=0.0,
               # spectral support of products (opt-in, off by default): best modified cosine between a query spectrum and a
               # same-adduct train.parquet spectrum of any one-edit relative of the product (>= sup_min_matches peaks), for
-              # the sup_top best products of each list. Panel (experiments/product_support.py, a9 guard): class-3 answers
+              # the sup_top best products of each list. Panel (analysis/product_support.py, a9 guard): class-3 answers
               # among the top-10 products reach >= 0.7 for 66 % vs 15 % of other products; sup_beta adds
               # sup_beta * support (support >= sup_sigma) to a product's score, sup_gate=1 inserts only supported products.
               # sup_train: path of train.parquet (empty = off); sup_hide: panel only, keys whose spectra count as hidden
@@ -93,7 +93,7 @@ STRIP = {
     "malonyl": "[O:1]C(=O)CC(=O)O>>[O:1]",
 }
 GENUINE_LOSS = {"hexose", "deoxyhexose", "pentose", "glucuronide", "acetyl", "malonyl"}   # lost as neutrals in MS2
-# PubChem-relative search windows (task 2, experiments/relatives_cache.py windows/sets): these 7 rebuilt no panel answer
+# PubChem-relative search windows (task 2, analysis/relatives_cache.py windows/sets): these 7 rebuilt no panel answer
 # that another window did not, so they are not searched; four natural-product strip edits are searched on heavier
 # relatives instead. Panel, relatives only: class-3 0.186 -> 0.196 with 23 windows instead of 26, class-2 unchanged.
 REL_SKIP = {("malonyl", -1), ("malonyl", +1), ("prenyl(ar)", -1), ("prenyl(ar)", +1), ("glucuronide", +1),

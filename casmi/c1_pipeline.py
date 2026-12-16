@@ -1,6 +1,6 @@
 """Compliant pipeline (C1): candidate lists from inputs that all have public generation code.
 
-1. PubChem candidates: every structure of our own PubChem index (tools/build_pubchem_index.py, PubChem's primary
+1. PubChem candidates: every structure of our own PubChem index (kaggle_jobs/build_pubchem_index.py, PubChem's primary
    files) within `ppm` of the molecule's neutral mass (the `max_window` best-documented rows when the window is
    larger), scored by the five fold-safe FPNets (dmitriigluzdov/casmi26-fold-safe-fpnet: training code public)
    as z-standardised fingerprint . logits + w_doc * (log1p substances + log1p PubMed); full fingerprints only for
@@ -116,7 +116,7 @@ def load_np(p: dict) -> tuple[dict, set, np.ndarray]:
     return refs, coco, hashes
 
 
-ELEMENTS = r"(?:(?:C|H|N|O|P|S|F|Cl|Br|I)\d*)+"   # as tools/build_pubchem_index.py: CHNOPS + halogens
+ELEMENTS = r"(?:(?:C|H|N|O|P|S|F|Cl|Br|I)\d*)+"   # as kaggle_jobs/build_pubchem_index.py: CHNOPS + halogens
 
 
 def coconut_extra(coconut_csv: str, out_path: str, lo: float = 100.0, hi: float = 1250.0) -> int:
@@ -562,7 +562,7 @@ def run(test_path, train_path, index_root, foldsafe_dir, v4_code_dir, output_pat
     for m in ids:
         try:
             # a library hit adds lib_beta * (cos - lib_c0) to its candidate's score (a hit missing from the PubChem
-            # list starts at the list's lowest score). Panel (experiments/c1_replay.py): beta 4, c0 0.8 -> class 2
+            # list starts at the list's lowest score). Panel (analysis/c1_replay.py): beta 4, c0 0.8 -> class 2
             # 0.825 -> 0.815 (false hits), class-1 view 0.825 -> 0.877; putting hits >= 0.75 first: 0.716 / 0.926
             sc = {}
             for r, v in pub.get(m, []):
@@ -593,7 +593,7 @@ def run(test_path, train_path, index_root, foldsafe_dir, v4_code_dir, output_pat
             report["errors"] += 1
             if len(report["error_samples"]) < 3:
                 report["error_samples"].append(f"assemble {m}: {type(e).__name__}: {str(e)[:100]}")
-    if s2m is not None:                           # spec2mol over each whole shortlist (experiments/spec2mol_lowdoc.py)
+    if s2m is not None:                           # spec2mol over each whole shortlist (analysis/spec2mol_lowdoc.py)
         vs = {}
         for m, sc in scs.items():
             if len(sc) > 1 and m in by_mol:

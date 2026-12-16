@@ -5,12 +5,12 @@ hengck23/hengck23-dreams-enveda-casmi26) and its k nearest MassSpecGym spectra (
 dataset) are retrieved by cosine. A candidate's support is the maximum over those neighbours of cosine^p x Tanimoto
 (Morgan radius 2, 2,048 bits) between the candidate and the neighbour's structure, averaged over the molecule's
 spectra. Each list is re-ordered by 1/(3 + rank) / sd + lam x z(support) (z within the list), the form measured on the
-panel (experiments: tools/build_dreams_panel.py; documentation-free C1e lists 0.588 -> 0.614 at lam 1). Lists keep their
+panel (experiments: kaggle_jobs/build_dreams_panel.py; documentation-free C1e lists 0.588 -> 0.614 at lam 1). Lists keep their
 candidates; a failure keeps the input file. keep (molecule -> SMILES): leads that stay on top while they still head the
 list, e.g. C1's strong library matches (lib_first_leads.json), whose answers are usually right already. noself: a
 candidate's own reference spectra (same InChIKey first block) do not count for it, so support is analogue support only:
 a class-2 answer has no public spectra, while wrong candidates that are library compounds would otherwise match their
-own spectra (panel C1e lists, lambda 1: 0.618 -> 0.662; experiments/dreams_local.py). Candidates that are the
+own spectra (panel C1e lists, lambda 1: 0.618 -> 0.662; analysis/dreams_local.py). Candidates that are the
 query's spectral-library matches (selfok, cosine >= self_lib) keep their own spectra: a recognised class-1 answer's own
 spectra are its best evidence (panel class-1 view, lambda 1: noself everywhere 0.676, library matches exempt 0.858,
 all kept 0.880; class 2: 0.662 / 0.640 / 0.618). z_eps damps z(support) in lists where support barely varies (z =
@@ -19,13 +19,13 @@ all kept 0.880; class 2: 0.662 / 0.640 / 0.618). z_eps damps z(support) in lists
 support comes from its positive-mode spectra when it has any (MassSpecGym holds positive mode only; panel +0.002 to
 +0.010 in every regime). rev_rho > 0 adds reverse support: for each candidate, its analogues among all reference
 structures (Tanimoto >= rev_t, own structure excluded as with noself) and their best DreaMS cosine to the query,
-max of Tanimoto x cosine^rev_p, added as rev_rho x zd(.) (experiments/dreams_reverse.py). net_mu > 0 adds an
+max of Tanimoto x cosine^rev_p, added as rev_rho x zd(.) (analysis/dreams_reverse.py). net_mu > 0 adds an
 in-test network: test molecules whose mean DreaMS embeddings have cosine >= net_tau are linked, and a candidate gains
 net_mu x zd(sum over linked molecules of cosine^4 x the rank-weighted Tanimoto to their first net_top candidates); it
 uses no public reference, only the test set itself (LB, Nov 18: the reference-based terms hurt on the hidden answers,
 which have few public analogues). extra_refs: a
 glob of further reference embeddings (*_embeddings.npy beside *_meta.parquet with normalized_smiles), e.g. the
-train-library spectra embedded by tools/build_dreams_train_refs.py; neighbours are the k nearest over all references.
+train-library spectra embedded by kaggle_jobs/build_dreams_train_refs.py; neighbours are the k nearest over all references.
 """
 from __future__ import annotations
 

@@ -1,4 +1,0 @@
-{"slug": "casmi26-g9t-0521-an2-as355-tower",
- "subs": [["ICEGL_GL_POLICY = 'H1N1'", "ICEGL_GL_POLICY = 'AS355'"],
-          ["AGREE_TOWER = False", "AGREE_TOWER = True"]],
- "append": ["tools/cells/metric_dedup.py"]}

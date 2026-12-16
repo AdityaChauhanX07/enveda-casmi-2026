@@ -3,7 +3,7 @@
 For every test molecule with a spectral neighbour (modified cosine over spectra with the same adduct), each of
 its candidates gets the expected Tanimoto to the neighbour's answer list, where list position r carries belief
 1 / (r + k). The list is re-sorted by -log(1 + r) + lam * term. Molecules without a neighbour keep their order.
-Panel check (experiments/network_overlay_panel.py): lam 4, k 1 gave +0.006 to +0.009 MRR, about 2 molecules up
+Panel check (analysis/network_overlay_panel.py): lam 4, k 1 gave +0.006 to +0.009 MRR, about 2 molecules up
 for every 1 down.
 """
 from __future__ import annotations

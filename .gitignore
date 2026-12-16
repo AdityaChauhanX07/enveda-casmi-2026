@@ -3,7 +3,6 @@ data/
 casmi_data/
 artifacts/
 outputs/
-submissions/
 *.parquet
 *.zip
 *.npz
@@ -11,6 +10,14 @@ submissions/
 *.pt
 *.pkl
 *.ckpt
+# build and run outputs
+build/
+dist/
+out/
+out_*/
+kernels/
+kernel_output/
+*.log
 # python
 __pycache__/
 *.pyc

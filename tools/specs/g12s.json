@@ -1,6 +1,0 @@
-{
- "slug": "casmi26-g12s-0531-neural-r1-swap",
- "append": [
-  "tools/cells/metric_dedup.py"
- ]
-}
