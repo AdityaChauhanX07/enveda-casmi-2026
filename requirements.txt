@@ -1,7 +1,11 @@
+# RDKit decides which structures the metric counts as the same, so it matches the official metric's version.
 rdkit==2026.3.3
-numpy
-pandas
-pyarrow
-lightgbm
-scikit-learn
-pytest
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+pytest==9.1.1
+# only a few scripts in analysis/ (adduct_prior, survival_prior, val_reranker)
+lightgbm==4.7.0
+scikit-learn==1.10.0
+# only analysis/plot_c1_progress.py
+matplotlib==3.11.2

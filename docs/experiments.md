@@ -184,7 +184,8 @@ Kaggle used my two best public submissions as finals: G12S (public 0.531) and G1
 | best private of all 50 (G1L) | 0.498 | 0.368 |
 
 On Dec 16 the private leaderboard had me at rank 2,381 of 7,275 teams. The cutoffs were 0.374 for bronze
-(rank 727), 0.381 for silver and 0.433 for gold. A snapshot without team names is in
+(rank 727), 0.381 for silver and 0.433 for gold. Public scores were tightly bunched at the end: 1,229 teams
+shared a public score of 0.532, and 448 more had 0.531, my best. A snapshot without team names is in
 `results/leaderboard_2026-12-16.csv`.
 
 ### Why public and private disagreed
