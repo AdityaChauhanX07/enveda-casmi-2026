@@ -9,6 +9,9 @@ My solo entry for the Kaggle competition
 - Best public score: **0.531**, from my other final (0.364 private).
 - Best private score across all 50 submissions: 0.368, from Nov 22 (not one of my finals).
 
+**Writeup:** [Rank 2,381: my own pipeline, then the public frontier](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/rank-2381-my-own-pipeline-then-the-public-front) on Kaggle
+(DOI [10.34740/kaggle/w/133513](https://doi.org/10.34740/kaggle/w/133513)). See [Citation](#citation) below.
+
 ## Overview
 
 The task: given the MS/MS spectra of a molecule from a biological extract (Bruker timsTOF), name its 2D structure. Each
@@ -161,6 +164,7 @@ submitted are in `submissions/`. The reproduction guide also covers the C1 noteb
 
 ## Further documentation
 
+- [The Kaggle writeup](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/rank-2381-my-own-pipeline-then-the-public-front): the short version of this project, with charts.
 - [docs/experiments.md](docs/experiments.md): everything I tried, in order, with panel and leaderboard numbers, and why
   public and private disagreed.
 - [submissions/README.md](submissions/README.md): all 50 submissions with dates, ideas and scores. One folder holds a
@@ -189,6 +193,25 @@ Enveda and is used under the competition rules.
 - Bushuiev et al. (2025), DreaMS. *Nature Biotechnology*. [doi:10.1038/s41587-025-02663-3](https://doi.org/10.1038/s41587-025-02663-3)
 - Bushuiev et al. (2024), MassSpecGym. NeurIPS Datasets and Benchmarks. [arXiv:2410.23326](https://arxiv.org/abs/2410.23326)
 - Goldman et al. (2024), ICEBERG. *Analytical Chemistry*. [doi:10.1021/acs.analchem.3c04654](https://doi.org/10.1021/acs.analchem.3c04654)
+
+## Citation
+
+If you use this work, please cite the Kaggle writeup:
+
+> Aditya Chauhan. *Rank 2,381: my own pipeline, then the public frontier.* Kaggle, 2026.
+> [doi:10.34740/kaggle/w/133513](https://doi.org/10.34740/kaggle/w/133513)
+
+```bibtex
+@article{aditya_chauhan_2026,
+	title={Rank 2,381: my own pipeline, then the public frontier},
+	url={https://www.kaggle.com/w/133513},
+	DOI={10.34740/KAGGLE/W/133513},
+	journal={Kaggle},
+	publisher={Kaggle},
+	author={Aditya Chauhan},
+	year={2026}
+}
+```
 
 ## License
 
