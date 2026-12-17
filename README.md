@@ -91,7 +91,8 @@ The final notebooks are [submissions/48](submissions/48_g12s-0531-neural-r1-swap
 
 - **My local benchmark was easier than the test.** The panel's answers are well documented and have close public
   analogues, and the results suggest the hidden answers mostly do not. Four ideas that helped on the panel lost on the
-  leaderboard (structure generators, a DreaMS analogue overlay, a DreaMS network, fusing a kit-style scorer). Once I
+  public leaderboard (structure generators, a DreaMS analogue overlay, a DreaMS network, fusing a kit-style scorer).
+  Only the generators also lost on private; the other three were level or slightly up there. Once I
   re-ran the panel with the answer's documentation capped, it tracked the leaderboard much better. I should have built
   that harder validation set first.
 - **The hard part is isomers.** 61 of 65 wrong rank-1 answers on the panel had the right formula. Typical misses are
@@ -101,8 +102,9 @@ The final notebooks are [submissions/48](submissions/48_g12s-0531-neural-r1-swap
   public and private scores were negatively correlated (Pearson -0.22): public rose from 0.495 to 0.531 while private
   went from 0.367 to 0.364.
 - **Hard negatives helped; swapping models did not.** Training my scorer with PubChem isomers as negatives (S2) was the
-  one model change that improved my own pipeline on the leaderboard. Dropping it, or my natural-product fine-tune, into
-  a tuned public pipeline lost 0.013 to 0.014 every time. The likely reason is that the pipeline's later steps were
+  one model change that improved my own pipeline on both splits, if only slightly (+0.005 public, +0.004 private).
+  Dropping it, or my natural-product fine-tune, into a tuned public pipeline lost 0.013 to 0.014 on public every time,
+  while private stayed within 0.001. The likely reason for the public drop is that the pipeline's later steps were
   tuned to the original model's score scale, but I did not test that directly.
 - **Copying the frontier gives a baseline, not an edge.** It kept me in the public top third, but by the end more than
   a thousand teams had the same public score, and private ranks inside that group came down to small differences.

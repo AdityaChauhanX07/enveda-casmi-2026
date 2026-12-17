@@ -88,14 +88,17 @@ What I learned here:
   documentation became my main check after this.
 - The library-only probe scored 0.141, so about 12 to 14% of the public split can be found straight from the training
   libraries. C1 and the forks did about the same on those; the gap to the forks was all in ranking isomers.
-- **Four ideas that helped on the panel hurt on the leaderboard:** the class-3 generators (phase 1), the DreaMS
-  analogue overlay, the DreaMS network between test molecules, and fusing a kit-style spectrum scorer over C1's
-  shortlists (C1x, C1z: +0.02 on the panel, -0.011 and -0.013 on public). The DreaMS overlay only helped panel
-  answers that have a close public analogue (+0.09 when the nearest analogue had cosine >= 0.70, -0.03 below 0.55). The
-  hidden answers evidently have few close analogues.
-- **S2** was the one model of mine that helped: same pipeline, only the scorer changed, +0.016 over the public kit model
-  and +0.018 over v80. Training with PubChem isomers as negatives was what made the difference
-  (`kaggle_jobs/s2/`).
+- **Four ideas that helped on the panel lost on public:** the class-3 generators (phase 1), the DreaMS analogue
+  overlay, the DreaMS network between test molecules, and fusing a kit-style spectrum scorer over C1's shortlists
+  (C1x, C1z: +0.02 on the panel, -0.011 and -0.013 on public). Only the generators also lost on private (-0.091). The
+  other three were level or slightly up there: overlay +0.001, network +0.011 and +0.006, kit-style scorer +0.005
+  (v80: 0.000). Each public drop was only a few of about 124 molecules, so I probably dropped these ideas too quickly.
+  The DreaMS overlay only helped panel answers that have a close public analogue (+0.09 when the nearest analogue had
+  cosine >= 0.70, -0.03 below 0.55), which fits the public result if the hidden answers have few close analogues.
+- **S2** looked like the one model of mine that helped: same pipeline, only the scorer changed, +0.016 over the public
+  kit model and +0.018 over v80 on public. On private the gaps were -0.001 and +0.004, so the leaderboard evidence is
+  thin; the clearer evidence is the novelty holdout (below), where training with PubChem isomers as negatives made the
+  difference (`kaggle_jobs/s2/`).
 
 On the same day I also tested the fork without documentation:
 
@@ -149,7 +152,7 @@ evidence that it gained anything on the hidden test.
 What I learned here:
 
 - **Swapping the fork's scorer never worked.** S2, then v80np twice, each lost 0.013 to 0.014 on public although each
-  passed its offline check. The fork averages the two neural scorers' raw outputs and its later steps were tuned around
+  passed its offline check. Private moved by 0.001 at most. The fork averages the two neural scorers' raw outputs and its later steps were tuned around
   v80's scale, so any scorer with a different calibration shifts them. Re-ranking with v80np while keeping v80 in place
   (G3R) was neutral.
 - **More reference spectra can hurt.** Source C changed nothing on public. ExtLib2 cost 0.013: its extra spectra of
@@ -161,10 +164,10 @@ What I learned here:
 ## Offline work on my own scorer
 
 - **S2** (`kaggle_jobs/s2/`): the public spectrum-candidate kit retrained with PubChem isomers of each answer as hard
-  negatives. Novelty holdout MRR 0.697 against 0.660 for the kit recipe. It helped C1 (+0.005) and hurt the fork (-0.013).
+  negatives. Novelty holdout MRR 0.697 against 0.660 for the kit recipe. It helped C1 a little (+0.005 public, +0.004 private) and lost 0.013 on public in the fork (private -0.001).
 - **v80np** (`analysis/s3np_train.py`, `analysis/s3np_gate.py`): about 8% of training molecules are natural products, while
   the test is all natural products, so I fine-tuned with natural products drawn four times as often. It passed its gate
-  (natural products +0.030, panel +0.047) and still lost on the leaderboard (see above).
+  (natural products +0.030, panel +0.047) and still lost 0.014 on public twice (private -0.001 and +0.001; see above).
 - **A learned isomer re-ranker** (`analysis/val_reranker.py`, LightGBM on a public leak-free validation table): +0.012
   over the frozen order, but the 95% interval included zero, so I did not ship it.
 - **Other isomer signals** that did not pass: fragment explanations (+0.009 on class 2, inside noise), natural-product
