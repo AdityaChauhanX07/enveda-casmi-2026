@@ -32,7 +32,7 @@ My finals came from that second line. This README keeps the two apart.
   against 0.660 for the original recipe, and gained 0.016 on public over the public model in the same pipeline.
 - **A local benchmark and 61 experiments** (`casmi/panel.py`, `analysis/`) on 250 natural products with known
   structures. They include the test that showed why the benchmark overstated my results: with the answer's
-  documentation capped, panel scores fell to the leaderboard's level.
+  documentation capped, panel scores fell close to the leaderboard's level.
 - **Overlays for public notebooks** (`casmi/*_overlay.py`): molecular networking between test molecules, library
   consistency checks, guarded structure generators and a DreaMS analogue overlay. Most were neutral or negative on
   the leaderboard; [docs/experiments.md](docs/experiments.md) says which and why.

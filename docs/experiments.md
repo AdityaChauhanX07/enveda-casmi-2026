@@ -83,8 +83,9 @@ my own PubChem candidate index (`kaggle_jobs/build_pubchem_index.py`), the publi
 What I learned here:
 
 - The panel badly overstated C1 (0.815 on class 2 against 0.238 public). With the answer's documentation set to zero,
-  the panel gave 0.236 for C1s, close to the leaderboard: the hidden answers behave as if they are barely documented, so PubChem's
-  well-documented decoys rise to the top. Panel runs with capped documentation became my main check after this.
+  the panel gave 0.236 for C1s (0.811 as is), much closer to its leaderboard score of 0.278: the hidden answers behave
+  as if they are barely documented, so PubChem's well-documented decoys rise to the top. Panel runs with capped
+  documentation became my main check after this.
 - The library-only probe scored 0.141, so about 12 to 14% of the public split can be found straight from the training
   libraries. C1 and the forks did about the same on those; the gap to the forks was all in ranking isomers.
 - **Four ideas that helped on the panel hurt on the leaderboard:** the class-3 generators (phase 1), the DreaMS
@@ -141,8 +142,9 @@ account) and tested one change of my own at a time.
 | 50 | G12X | G12S | the swap skips weak lists; weak lists keep their earlier rank 1 | 0.529 | 0.366 |
 
 The metric-key clean-up (`builders/cells/metric_dedup.py`) removes duplicate entries that the official metric would count
-as the same structure, so later candidates move up. It changed none of the 400 visible lists in G12S's run, so it is a
-safety net rather than a gain.
+as the same structure, so later candidates move up. By construction it can only keep or raise the score. In the commit
+runs (G9L, G12S) it changed none of the 400 visible lists, but most of those lists are placeholders, so I have no
+evidence that it gained anything on the hidden test.
 
 What I learned here:
 
